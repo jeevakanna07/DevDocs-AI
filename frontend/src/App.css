@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -10,12 +9,15 @@ body {
 }
 
 .app-container {
+  width: 100%;
   max-width: 900px;
+  min-width: 0;
   height: 100vh;
-  margin: auto;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   background: white;
+  overflow: hidden;
 }
 
 .chat-header {
@@ -37,6 +39,20 @@ body {
   font-size: 14px;
 }
 
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: block;
+}
+
 .clear-button {
   padding: 9px 14px;
   border: 1px solid #d1d5db;
@@ -47,6 +63,8 @@ body {
 
 .chat-area {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   overflow-y: auto;
   padding: 24px;
 }
@@ -62,17 +80,31 @@ body {
 }
 
 .message {
-  max-width: 80%;
-  padding: 14px;
+  display: block;
+  width: fit-content;
+  max-width: 85%;
+  min-width: 0;
+  padding: 14px 16px;
   margin-bottom: 18px;
   border-radius: 12px;
   line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.message > strong {
+  display: block;
+  margin-bottom: 6px;
 }
 
 .message p {
-  margin-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 10px;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.message p:last-child {
+  margin-bottom: 0;
 }
 
 .user {
@@ -87,18 +119,24 @@ body {
 
 .input-area {
   display: flex;
+  align-items: flex-end;
   gap: 10px;
   padding: 18px;
   border-top: 1px solid #e5e7eb;
 }
 
-.input-area input {
+.input-area textarea {
   flex: 1;
   min-width: 0;
-  padding: 13px;
+  max-height: 220px;
+  padding: 11px 14px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: hidden;
 }
 
 .input-area button {
@@ -113,6 +151,51 @@ body {
 .input-area button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Syntax highlighted code blocks */
+.message pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre !important;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.message pre code {
+  white-space: pre !important;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Inline code */
+.message .inline-code {
+  background: #e5e7eb;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  overflow-wrap: break-word;
+}
+
+/* Tables */
+.message table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+/* Lists */
+.message ul,
+.message ol {
+  margin-top: 6px;
+  margin-bottom: 10px;
+  padding-left: 24px;
+}
+
+.message li {
+  margin-bottom: 4px;
 }
 
 @media (max-width: 600px) {
@@ -133,32 +216,82 @@ body {
   }
 }
 
-.message pre {
-  overflow-x: auto;
-  border-radius: 8px;
-  margin-top: 12px;
-}
 
-.inline-code {
-  background: #e5e7eb;
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-family: monospace;
-}
-
-.message table {
-  border-collapse: collapse;
+.code-block-wrapper {
+  position: relative;
   width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
 }
 
-.message th,
-.message td {
-  border: 1px solid #d1d5db;
-  padding: 8px;
-  text-align: left;
+.copy-code-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+  z-index: 2;
 }
 
-.message ul,
-.message ol {
-  padding-left: 24px;
+.copy-code-button:hover {
+  background: #334155;
+}
+
+/* Safe dark-mode Prism token colors (no layout overrides) */
+.message pre .token.comment,
+.message pre .token.prolog,
+.message pre .token.doctype,
+.message pre .token.cdata {
+  color: #94a3b8;
+}
+
+.message pre .token.punctuation {
+  color: #cbd5e1;
+}
+
+.message pre .token.property,
+.message pre .token.tag,
+.message pre .token.boolean,
+.message pre .token.number,
+.message pre .token.constant,
+.message pre .token.symbol,
+.message pre .token.deleted {
+  color: #f472b6;
+}
+
+.message pre .token.selector,
+.message pre .token.attr-name,
+.message pre .token.string,
+.message pre .token.char,
+.message pre .token.builtin,
+.message pre .token.inserted {
+  color: #4ade80;
+}
+
+.message pre .token.operator,
+.message pre .token.entity,
+.message pre .token.url {
+  color: #38bdf8;
+}
+
+.message pre .token.atrule,
+.message pre .token.attr-value,
+.message pre .token.keyword {
+  color: #c084fc;
+}
+
+.message pre .token.function,
+.message pre .token.class-name {
+  color: #facc15;
+}
+
+.message pre .token.regex,
+.message pre .token.important,
+.message pre .token.variable {
+  color: #fb923c;
 }

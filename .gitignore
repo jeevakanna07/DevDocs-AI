@@ -1,21 +1,47 @@
-
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
-.env
 .venv/
+venv/
+.env
+.env.*
+
+# Keep example environment files
+!.env.example
 
 # Google Colab
 .ipynb_checkpoints/
 
-# Frontend
+# Frontend / Node.js
+node_modules/
 frontend/node_modules/
 frontend/dist/
 
-# OS
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Chroma Vector Databases
+/vector_db/
+/vector_db_gemini/
+/vector_db_v2/
+/vector_db_v3/
+/vector_db_v4/
+
+# Project Backups
+/final-backup-v*/
+/recovery-backup/
+
+# Generated Data
+/processed-documents/
+/documentation-downloads/
+
+# OS Files
 .DS_Store
 Thumbs.db
 
-# Frontend environment files
-frontend/.env*
+# Root-level Node files (not needed for this project deployment)
+/package.json
+/package-lock.json
