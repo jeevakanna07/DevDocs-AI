@@ -1,4 +1,5 @@
-
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
 fastapi
 uvicorn[standard]
 google-genai
@@ -9,3 +10,4 @@ langchain-huggingface
 chromadb
 sentence-transformers
 python-dotenv
+
