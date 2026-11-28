@@ -295,3 +295,118 @@ body {
 .message pre .token.variable {
   color: #fb923c;
 }
+
+
+/* Better mobile viewport sizing */
+.app-container {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.chat-area {
+  min-height: 0;
+}
+
+/* Prevent header elements from squeezing awkwardly */
+.chat-header {
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-header {
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+
+.brand-header h1 {
+  font-size: 22px;
+}
+
+.brand-header p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.clear-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Keep message content inside its bubble */
+.message {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  overflow-wrap: anywhere;
+}
+
+/* Make code blocks scroll inside the message */
+.code-block-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.message pre {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.message pre code {
+  display: block;
+  min-width: max-content;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .chat-header {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .brand-header {
+    gap: 8px;
+  }
+
+  .brand-header h1 {
+    font-size: 20px;
+  }
+
+  .brand-header p {
+    font-size: 12px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .clear-button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .chat-area {
+    padding: 12px;
+  }
+
+  .message {
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .input-area {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .input-area button {
+    flex-shrink: 0;
+    padding: 11px 14px;
+  }
+}
