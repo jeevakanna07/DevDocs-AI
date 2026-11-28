@@ -1,11 +1,17 @@
 from pathlib import Path
 import re
-
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
 
-DB_PATH = Path("/content/drive/MyDrive/DevDocs-RAG/vector_db_v4")
+import os
+
+DB_PATH = Path(
+    os.getenv(
+        "CHROMA_DB_PATH",
+        "/content/drive/MyDrive/DevDocs-RAG/vector_db_v4"
+    )
+)
 
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2",
