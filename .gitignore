@@ -45,3 +45,6 @@ Thumbs.db
 # Root-level Node files (not needed for this project deployment)
 /package.json
 /package-lock.json
+
+# Large Chroma database archive
+vector_db_v4.zip
